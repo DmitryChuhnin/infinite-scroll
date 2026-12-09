@@ -1,39 +1,38 @@
 <template>
   <header class="header">
-    <div class="header__logo">
+    <h1 class="header__title">
       <img
+        class="header__logo"
         src="@/assets/images/header.webp"
-        alt="Logo Findly"
+        alt="Findly"
+        width="2560"
+        height="423"
       />
-    </div>
+    </h1>
   </header>
 </template>
 
 <style scoped>
   .header {
-    width: 100%;
     overflow: hidden;
   }
 
-  .header__logo {
-    width: 100%;
+  .header__title {
     display: flex;
     justify-content: center;
-    align-items: center;
+  }
 
-    img {
-      width: 100%;
-      height: auto;
-      max-width: none;
-      display: block;
+  .header__logo {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
 
-      @media (width <= 900px) {
-        width: 146%;
-      }
+    @media (width <= 900px) {
+      width: 146%;
+    }
 
-      @media (width <= 700px) {
-        width: 300%;
-      }
+    @media (width <= 700px) {
+      width: 300%;
     }
   }
 </style>
