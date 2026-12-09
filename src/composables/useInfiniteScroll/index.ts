@@ -5,7 +5,7 @@
  */
 
 import { ref, onMounted, onUnmounted } from 'vue';
-import { UseInfiniteScrollOptions } from './types';
+import type { UseInfiniteScrollOptions } from './types';
 
 /**
  * Hook for implementing infinite scroll.
@@ -31,10 +31,10 @@ export function useInfiniteScroll({
    * Intersection handler for IntersectionObserver.
    * @param {IntersectionObserverEntry[]} entries - Array of IntersectionObserver entries.
    */
-  const handleIntersect: IntersectionObserverCallback = async (entries) => {
+  const handleIntersect = async (entries: IntersectionObserverEntry[]) => {
     const entry = entries[0];
 
-    if (entry.isIntersecting && !isLoading.value && !disabled) {
+    if (entry?.isIntersecting && !isLoading.value && !disabled) {
       try {
         isLoading.value = true;
         await onLoadMore();
@@ -47,7 +47,7 @@ export function useInfiniteScroll({
   onMounted(() => {
     // Create observer only if the DOM element exists
     if (observerTarget.value) {
-      observer = new IntersectionObserver(handleIntersect, {
+      observer = new IntersectionObserver((entries) => void handleIntersect(entries), {
         root: target,
         rootMargin: `${threshold}px`,
         threshold: 0,

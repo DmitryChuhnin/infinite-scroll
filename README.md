@@ -20,12 +20,14 @@ Built with Vue 3, TypeScript, Pinia for state management, and SCSS for styling.
 ## Installation
 
 1. Clone the repository:
+
 ```bash
 git clone [repository url]
 cd [repository name]
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
@@ -81,12 +83,14 @@ src/
 ## Linting and Formatting
 
 The project is configured with:
+
 - ESLint for JavaScript/TypeScript
 - Stylelint for SCSS/Vue SFC styles
 
 ## IDE Setup
 
 We recommend using VSCode with the following extensions:
+
 - Vue Language Features (Volar)
 - TypeScript Vue Plugin (Volar)
 - ESLint

@@ -16,12 +16,13 @@
       >
         {{ fullName }}
       </h3>
-      <div
+      <button
+        type="button"
         class="email"
         @click="copyToClipboard(user.email)"
       >
         {{ user.email }}
-      </div>
+      </button>
     </div>
   </div>
 </template>
@@ -117,6 +118,9 @@
       max-width: 100%;
       background: var(--color-bg);
       color: inherit;
+      font: inherit;
+      border: 0;
+      text-align: start;
       padding: 1rem;
       border-radius: 1.5rem;
       font-size: 0.8rem;

@@ -158,7 +158,9 @@ const fetchWithTimeout = async (
   timeout: number = API_CONFIG.REQUEST_TIMEOUT,
 ): Promise<Response> => {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, timeout);
 
   try {
     const response = await fetch(url.toString(), {
@@ -264,5 +266,7 @@ export const usersApi = {
   /**
    * Clears the response cache
    */
-  clearCache: () => responseCache.clear(),
+  clearCache: () => {
+    responseCache.clear();
+  },
 } as const;

@@ -99,7 +99,7 @@
 
     // Use ResizeObserver for accurate width measurements
     const resizeObserver = new ResizeObserver((entries) => {
-      const containerWidth = entries[0].contentRect.width;
+      const containerWidth = entries[0]?.contentRect.width ?? 0;
       const cardWidth = 260; // Card width in pixels
       const gap = 16; // Grid gap in pixels
       columnsCount.value = Math.floor((containerWidth + gap) / (cardWidth + gap));
