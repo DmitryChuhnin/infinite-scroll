@@ -1,3 +1,4 @@
+import pluginVitest from '@vitest/eslint-plugin';
 import skipFormatting from '@vue/eslint-config-prettier/skip-formatting';
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript';
 import { globalIgnores } from 'eslint/config';
@@ -16,5 +17,6 @@ export default defineConfigWithVueTs(
     },
   },
   { ...pluginPlaywright.configs['flat/recommended'], files: ['e2e/**'] },
+  { ...pluginVitest.configs.recommended, files: ['src/**/*.test.ts'] },
   skipFormatting,
 );

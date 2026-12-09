@@ -1,4 +1,4 @@
-import type { User } from '@/services/api/types';
+import type { User } from '@/api/users';
 
 /**
  * Props interface for UserCard component

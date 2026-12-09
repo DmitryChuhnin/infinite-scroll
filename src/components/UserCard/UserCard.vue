@@ -2,7 +2,7 @@
   <div class="user-card">
     <div class="user-card__image-wrapper">
       <img
-        :src="user.picture.large"
+        :src="user.photoUrl"
         :alt="fullName"
         class="image"
         loading="lazy"
@@ -41,7 +41,7 @@
    * Computed property that combines first and last name
    * @returns {string} Full name of the user
    */
-  const fullName = computed(() => `${props.user.name.first} ${props.user.name.last}`);
+  const fullName = computed(() => props.user.name);
 
   /**
    * Determines text direction based on presence of Arabic characters

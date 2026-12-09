@@ -10,7 +10,7 @@
     <div class="user-feed__list">
       <UserCard
         v-for="(user, index) in users"
-        :key="`${user.id.value}-${user.email}-${user.name.first}-${user.name.last}`"
+        :key="user.id"
         :user="user"
         :style="{
           transform: isEvenColumn(index) ? 'translateY(3rem)' : 'none',
@@ -46,9 +46,8 @@
    * @component UserFeed
    */
 
-  import { ref, computed, onUnmounted, onMounted } from 'vue';
-  import type { User } from '@/services/api/types';
-  import { usersApi } from '@/services/api/users';
+  import { ref, computed, onMounted } from 'vue';
+  import { fetchUsers, type User } from '@/api/users';
   import { useInfiniteScroll } from '@/composables/useInfiniteScroll';
   import UserCard from '../UserCard/UserCard.vue';
 
@@ -116,10 +115,7 @@
   const loadMoreUsers = async (): Promise<void> => {
     try {
       error.value = null;
-      const newUsers = await usersApi.fetchUsers({
-        page: currentPage.value,
-        seed: 'abc',
-      });
+      const newUsers = await fetchUsers(currentPage.value);
 
       if (newUsers.length === 0) {
         hasMoreUsers.value = false;
@@ -154,14 +150,6 @@
   // Lifecycle hooks
   onMounted(() => {
     calculateColumns();
-  });
-
-  onUnmounted(() => {
-    users.value = [];
-    error.value = null;
-    currentPage.value = 1;
-    hasMoreUsers.value = true;
-    usersApi.clearCache();
   });
 </script>
 <style scoped>
