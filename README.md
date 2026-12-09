@@ -1,101 +1,87 @@
-# Infinite Scroll Users
+# Findly
 
-A web application that displays user cards in an infinite scroll feed, fetching data from the randomuser.me API.
-Built with Vue 3, TypeScript, Pinia for state management, and SCSS for styling.
+Findly is a feed of user cards. It loads the next cards before you reach the end of the page. The app uses Vue 3 and TypeScript and receives the users from [randomuser.me](https://randomuser.me).
 
-## Tech Stack
+## Run the app
 
-- Vue 3.4
-- TypeScript 5.3
-- Pinia 2.1
-- Vite 5.0
-- SCSS
-- ESLint + Stylelint
-
-## Prerequisites
-
-- Node.js 18.0 or higher
-- npm 9.0 or higher
-
-## Installation
-
-1. Clone the repository:
+You need Node.js 26 or later.
 
 ```bash
-git clone [repository url]
-cd [repository name]
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-## Usage
-
-### Development
-
-```bash
+npm ci
 npm run dev
 ```
 
-The application will be available at `http://localhost:4040`
+Open http://localhost:4040.
 
-### Production Build
-
-```bash
-npm run build
-```
-
-Built files will be located in the `dist` directory
-
-### Preview Production Build
+The end-to-end tests and the benchmark use Chromium from Playwright. Install it once:
 
 ```bash
-npm run preview
+npx playwright install chromium
 ```
 
-## Available Scripts
+## Scripts
 
-- `npm run dev` - starts development server
-- `npm run build` - builds for production
-- `npm run preview` - previews production build
-- `npm run lint` - lints and fixes JavaScript/TypeScript
-- `npm run lint:style` - lints and fixes styles
-- `npm run type-check` - runs TypeScript type checking
+| Script                   | Action                                                              |
+| ------------------------ | ------------------------------------------------------------------- |
+| `npm run dev`            | Starts the development server.                                      |
+| `npm run build`          | Checks the types and builds the app into `dist`.                    |
+| `npm run preview`        | Serves the build from `dist`.                                       |
+| `npm run check`          | Runs all checks, but not the end-to-end tests.                      |
+| `npm test`               | Runs the unit tests.                                                |
+| `npm run test:e2e`       | Builds the app and runs the end-to-end tests.                       |
+| `npm run bench`          | Measures the build in `dist`. Refer to [Performance](#performance). |
+| `npm run lint:fix`       | Corrects the script errors that ESLint can correct.                 |
+| `npm run lint:style:fix` | Corrects the style errors that Stylelint can correct.               |
+| `npm run format`         | Formats all files with Prettier.                                    |
 
-## Project Structure
+## How it works
 
-```
-src/
-├── assets/          # static assets
-├── components/      # Vue components
-├── composables/     # composition functions
-├── router/          # Vue Router configuration
-├── services/        # API services
-├── utils/           # utility functions
-├── views/           # route views
-├── App.vue          # root component
-└── main.ts          # entry point
-```
+The app requests 40 users at a time. A fixed seed gives the same users in the same order on each visit.
 
-## Linting and Formatting
+An `IntersectionObserver` watches the status element below the list. When the distance from this element to the bottom of the window is less than one window height, the app loads the next 40 users.
 
-The project is configured with:
+The observer reports only a change of visibility. After each load, the app tells the observer to watch the element again. This makes sure that the app continues to load when the element stays visible, for example in a tall window.
 
-- ESLint for JavaScript/TypeScript
-- Stylelint for SCSS/Vue SFC styles
+If a request fails, the feed stops and shows the error and a "Try again" button.
 
-## IDE Setup
+The cards in even columns are lower than the other cards. A class sets this offset, so Vue does not render the old cards again when new cards arrive. The offset uses the `top` property, not a transform. With a transform, the browser prepares each lowered card for the compositor, and each new portion takes more time.
 
-We recommend using VSCode with the following extensions:
+## Project structure
 
-- Vue Language Features (Volar)
-- TypeScript Vue Plugin (Volar)
-- ESLint
-- Stylelint
+| Path                                   | Contents                                                      |
+| -------------------------------------- | ------------------------------------------------------------- |
+| `src/api/users.ts`                     | Requests 40 users and converts them into card data.           |
+| `src/components/UserFeed.vue`          | The list, the load status and the retry button.               |
+| `src/components/UserCard.vue`          | One card. The email button copies the email.                  |
+| `src/composables/useInfiniteScroll.ts` | Calls the load function when the end of the list is near.     |
+| `src/composables/useColumnCount.ts`    | Reads the number of grid columns.                             |
+| `src/announcer.ts`                     | Sends status messages to screen readers.                      |
+| `e2e/`                                 | End-to-end tests. They use generated users, not the real API. |
+| `bench/run.ts`                         | The performance measurement.                                  |
+
+## Performance
+
+`npm run bench` measures the build in `dist`. Run `npm run build` before the benchmark. The benchmark replaces the API with generated users, makes the CPU 4 times slower and uses a slow 4G network. Then it grows the feed to 2000 cards and scrolls the feed. To set a different number of cards, add `-- --cards 5000`. To measure a different build, add `-- --dist <folder>`.
+
+The table compares the app before this rework with the current version. The values are medians of 3 runs on an Apple M4 in Chromium 159.
+
+| Metric                                      | 2000 cards, before | 2000 cards, now | 5000 cards, before | 5000 cards, now |
+| ------------------------------------------- | -----------------: | --------------: | -----------------: | --------------: |
+| Main thread time to grow the feed, ms       |               4549 |            1489 |             23 896 |            5688 |
+| Layout time to grow the feed, ms            |                518 |             261 |               2745 |            1324 |
+| Time to show one portion, ms                |                 85 |              20 |                224 |              40 |
+| Frames slower than 17.5 ms in the scroll, % |                0.2 |               0 |                6.0 |             0.3 |
+| DOM elements                                |             12 035 |            8022 |             30 035 |          20 022 |
+| JS heap after garbage collection, MB        |               12.5 |             7.9 |               27.9 |            16.6 |
+
+| Metric                       | Before |  Now |
+| ---------------------------- | -----: | ---: |
+| Largest contentful paint, ms |   1300 | 1060 |
+| Cumulative layout shift      |  0.207 |    0 |
+| JavaScript, gzip, kB         |   36.6 | 27.4 |
+
+"Time to show one portion" is the time from the API response to the end of the next frame. The value is the median of the last 10 portions.
 
 ## License
 
-MIT
+The code has the [MIT license](LICENSE).
