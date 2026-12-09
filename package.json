@@ -10,7 +10,6 @@
     "lint": "eslint .",
     "lint:style": "stylelint **/*.{vue,scss} --fix",
     "type-check": "vue-tsc --noEmit",
-    "jsdoc": "jsdoc --pedantic -c jsdoc.json",
     "format": "prettier --write \"src/**/*.{js,ts,vue,scss}\""
   },
   "dependencies": {
@@ -21,14 +20,11 @@
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@types/node": "^22.10.5",
-    "@typescript-eslint/eslint-plugin": "^8.19.1",
-    "@typescript-eslint/parser": "^8.19.1",
     "@vitejs/plugin-vue": "^5.2.1",
     "eslint": "^9.17.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-vue": "^9.32.0",
     "globals": "^15.14.0",
-    "jsdoc": "^4.0.4",
     "prettier": "^3.4.2",
     "sass": "^1.83.1",
     "stylelint": "^16.12.0",
