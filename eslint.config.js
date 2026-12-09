@@ -10,6 +10,7 @@ export default defineConfigWithVueTs(
   globalIgnores(['dist', 'playwright-report', 'test-results']),
   pluginVue.configs['flat/recommended'],
   pluginVueA11y.configs['flat/recommended'],
+  { rules: { 'vuejs-accessibility/no-redundant-roles': ['error', { ul: ['list'] }] } },
   vueTsConfigs.strictTypeChecked,
   {
     rules: {

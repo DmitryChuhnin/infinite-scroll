@@ -1,5 +1,5 @@
 <template>
-  <div class="user-card">
+  <li class="user-card">
     <div class="user-card__image-wrapper">
       <img
         :src="user.photoUrl"
@@ -24,7 +24,7 @@
         {{ user.email }}
       </button>
     </div>
-  </div>
+  </li>
 </template>
 <script setup lang="ts">
   import { computed } from 'vue';

@@ -18,6 +18,8 @@ function createUser(index: number) {
   };
 }
 
+const latencyMs = 100;
+
 export async function mockApi(page: Page) {
   const requestedPortions: number[] = [];
   const failingPortions = new Set<number>();
@@ -26,11 +28,12 @@ export async function mockApi(page: Page) {
     route.fulfill({ body: portrait, contentType: 'image/svg+xml' }),
   );
 
-  await page.route(/randomuser\.me\/api\/?\?/, (route) => {
+  await page.route(/randomuser\.me\/api\/?\?/, async (route) => {
     const url = new URL(route.request().url());
     const portion = Number(url.searchParams.get('page'));
     const size = Number(url.searchParams.get('results'));
     requestedPortions.push(portion);
+    await new Promise((resolve) => setTimeout(resolve, latencyMs));
 
     if (failingPortions.has(portion)) {
       return route.fulfill({ status: 500, body: 'Internal Server Error' });
