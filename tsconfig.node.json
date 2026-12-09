@@ -1,6 +1,6 @@
 {
   "extends": "@tsconfig/node26/tsconfig.json",
-  "include": ["*.config.ts", "e2e/**/*.ts"],
+  "include": ["*.config.ts", "e2e/**/*.ts", "bench/**/*.ts"],
   "compilerOptions": {
     "noEmit": true,
     "lib": ["ES2025", "DOM"],
