@@ -17,8 +17,8 @@ user feed */
    * @component TheHeader - Global header component
    * @component UserFeed - Main content component with infinite scroll
    */
-  import TheHeader from '@/componens/TheHeader.vue';
-  import UserFeed from '@/componens/UserFeed/UserFeed.vue';
+  import TheHeader from '@/components/TheHeader.vue';
+  import UserFeed from '@/components/UserFeed/UserFeed.vue';
 </script>
 
 <style lang="scss" scoped>
