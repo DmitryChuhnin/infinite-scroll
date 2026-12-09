@@ -164,38 +164,38 @@
     usersApi.clearCache();
   });
 </script>
-<style scoped lang="scss">
+<style scoped>
   .user-feed {
     margin: 0 auto;
     padding: 1rem;
+  }
 
-    &__error {
-      color: #dc3545;
-      text-align: center;
-      padding: 1rem;
-      margin-bottom: 1rem;
-    }
+  .user-feed__error {
+    color: var(--color-error);
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
 
-    &__loading {
-      text-align: center;
-      padding: 1rem;
-    }
+  .user-feed__loading {
+    text-align: center;
+    padding: 1rem;
+  }
 
-    &__list {
-      width: 100%;
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fill, 260px);
-      justify-content: center;
-    }
+  .user-feed__list {
+    width: 100%;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, 260px);
+    justify-content: center;
+  }
 
-    &__item {
-      transition: transform 0.3s ease; // Добавим плавность при изменении
-    }
+  .user-feed__item {
+    transition: transform 0.3s ease;
+  }
 
-    &__observer {
-      min-height: 60px;
-      grid-column: 1 / -1;
-    }
+  .user-feed__observer {
+    min-height: 60px;
+    grid-column: 1 / -1;
   }
 </style>

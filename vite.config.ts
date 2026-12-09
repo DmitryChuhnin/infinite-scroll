@@ -39,20 +39,4 @@ export default defineConfig({
             '@': resolve(__dirname, './src')
         }
     },
-    css: {
-        /**
-         * CSS preprocessing configuration
-         * @type {import('vite').CSSOptions}
-         * @property {Object} preprocessorOptions - Options for CSS preprocessors
-         * @property {Object} preprocessorOptions.scss - SCSS specific options
-         * @property {string} preprocessorOptions.scss.additionalData - Global SCSS imports
-         */
-        preprocessorOptions: {
-            scss: {
-                additionalData: ['@use "@/assets/styles/variables.scss" as *;'].join(
-                    '\n'
-                )
-            }
-        }
-    },
 })

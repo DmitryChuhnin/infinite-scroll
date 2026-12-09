@@ -60,7 +60,7 @@
    * @returns {Promise<void>}
    */
 </script>
-<style lang="scss" scoped>
+<style scoped>
   .user-card {
     background: url('@/assets/images/card-bg.png') no-repeat center center;
     width: 260px;
@@ -75,58 +75,55 @@
     padding: 1rem;
 
     &:hover {
-      box-shadow: 0 0 20px rgb(59, 59, 59);
+      box-shadow: 0 0 20px var(--color-glow);
     }
+  }
 
-    &__image-wrapper {
-      width: 100px;
-      aspect-ratio: 1;
-      overflow: hidden;
-      border-radius: 50%;
-      margin-bottom: 12px;
+  .user-card__image-wrapper {
+    width: 100px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    margin-bottom: 12px;
 
-      .image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-    }
-
-    &__content {
+    .image {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-      flex: 1;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
 
-      .name {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: $text-main;
+  .user-card__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
 
-        &[dir='rtl'] {
-          text-align: right;
-        }
+    .name {
+      font-size: 1.25rem;
+      font-weight: 600;
+
+      &[dir='rtl'] {
+        text-align: right;
       }
+    }
 
-      .email {
-        width: 200px;
-        background: $bg-main;
-        color: $text-main;
-        max-width: 100%;
-        padding: 1rem;
-        border-radius: 1.5rem;
-        font-size: 0.8rem;
-        cursor: pointer;
-
-        // Если текст выходит за пределы блока, обрезаем его и добавляем многоточие
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
+    .email {
+      width: 200px;
+      max-width: 100%;
+      background: var(--color-bg);
+      color: inherit;
+      padding: 1rem;
+      border-radius: 1.5rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 </style>
