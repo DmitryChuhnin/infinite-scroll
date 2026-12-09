@@ -45,7 +45,7 @@
   import { ref, shallowRef, useTemplateRef } from 'vue';
   import { fetchUsers, type User } from '@/api/users';
   import { announce } from '@/announcer';
-  import UserCard from '@/components/UserCard/UserCard.vue';
+  import UserCard from '@/components/UserCard.vue';
   import { useColumnCount } from '@/composables/useColumnCount';
   import { useInfiniteScroll } from '@/composables/useInfiniteScroll';
 

@@ -5,7 +5,7 @@
   </main>
   <p
     class="visually-hidden"
-    aria-live="polite"
+    role="status"
   >
     {{ announcement }}
   </p>
