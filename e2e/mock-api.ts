@@ -1,7 +1,5 @@
 import type { Page } from '@playwright/test';
 
-const portrait = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#777"/></svg>`;
-
 function createUser(index: number) {
   const pictureUrl = (size: string) =>
     `https://randomuser.me/api/portraits/${size}/men/${index % 100}.jpg`;
@@ -25,7 +23,7 @@ export async function mockApi(page: Page) {
   const failingPortions = new Set<number>();
 
   await page.route(/randomuser\.me\/api\/portraits\//, (route) =>
-    route.fulfill({ body: portrait, contentType: 'image/svg+xml' }),
+    route.fulfill({ path: 'e2e/portrait.jpg' }),
   );
 
   await page.route(/randomuser\.me\/api\/?\?/, async (route) => {
