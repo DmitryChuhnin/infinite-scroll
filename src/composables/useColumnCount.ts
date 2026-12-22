@@ -8,9 +8,11 @@ export function useColumnCount(grid: Readonly<Ref<HTMLElement | null>>) {
     (element, _, onCleanup) => {
       if (!element) return;
 
-      const observer = new ResizeObserver(() => {
+      const readColumnCount = () => {
         columnCount.value = getComputedStyle(element).gridTemplateColumns.split(' ').length;
-      });
+      };
+      readColumnCount();
+      const observer = new ResizeObserver(readColumnCount);
       observer.observe(element);
 
       onCleanup(() => {

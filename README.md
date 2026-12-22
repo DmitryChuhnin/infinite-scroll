@@ -44,6 +44,8 @@ The observer reports only a change of visibility. After each load, the app tells
 
 If a request fails, the feed stops and shows the error and a "Try again" button.
 
+The position of a card in the feed sets its paper cover. There are 13 covers and a maximum of 11 columns, so adjacent cards never have the same cover.
+
 The cards in even columns are lower than the other cards. A class sets this offset, so Vue does not render the old cards again when new cards arrive. The offset uses the `top` property, not a transform. With a transform, the browser prepares each lowered card for the compositor, and each new portion takes more time.
 
 ## Project structure
@@ -55,7 +57,9 @@ The cards in even columns are lower than the other cards. A class sets this offs
 | `src/components/UserCard.vue`          | One card. The email button copies the email.                  |
 | `src/composables/useInfiniteScroll.ts` | Calls the load function when the end of the list is near.     |
 | `src/composables/useColumnCount.ts`    | Reads the number of grid columns.                             |
+| `src/covers.ts`                        | Selects the cover of a card.                                  |
 | `src/announcer.ts`                     | Sends status messages to screen readers.                      |
+| `src/assets/`                          | Covers, icons and the font.                                   |
 | `e2e/`                                 | End-to-end tests. They use generated users, not the real API. |
 | `bench/run.ts`                         | The performance measurement.                                  |
 
@@ -63,25 +67,25 @@ The cards in even columns are lower than the other cards. A class sets this offs
 
 `npm run bench` measures the build in `dist`. Run `npm run build` before the benchmark. The benchmark replaces the API with generated users, makes the CPU 4 times slower and uses a slow 4G network. Then it grows the feed to 2000 cards and scrolls the feed. To set a different number of cards, add `-- --cards 5000`. To measure a different build, add `-- --dist <folder>`.
 
-The table compares the app before this rework with the current version. The values are medians of 3 runs on an Apple M4 in Chromium 159.
+The table compares the app before this rework with the current version. The values are medians of 3 runs on an Apple M4 in Chromium 161.
 
 | Metric                                      | 2000 cards, before | 2000 cards, now | 5000 cards, before | 5000 cards, now |
 | ------------------------------------------- | -----------------: | --------------: | -----------------: | --------------: |
-| Main thread time to grow the feed, ms       |               4549 |            1489 |             23 896 |            5688 |
-| Layout time to grow the feed, ms            |                518 |             261 |               2745 |            1324 |
-| Time to show one portion, ms                |                 85 |              20 |                224 |              40 |
-| Frames slower than 17.5 ms in the scroll, % |                0.2 |               0 |                6.0 |             0.3 |
-| DOM elements                                |             12 035 |            8022 |             30 035 |          20 022 |
-| JS heap after garbage collection, MB        |               12.5 |             7.9 |               27.9 |            16.6 |
+| Main thread time to grow the feed, ms       |               6937 |            3081 |             29 769 |          10 282 |
+| Layout time to grow the feed, ms            |                934 |             581 |               4057 |            2436 |
+| Time to show one portion, ms                |                116 |              46 |                249 |              65 |
+| Frames slower than 17.5 ms in the scroll, % |                0.2 |               0 |                5.8 |             0.3 |
+| DOM elements                                |             12 035 |            8025 |             30 035 |          20 025 |
+| JS heap after garbage collection, MB        |               12.7 |             9.4 |               28.1 |            20.1 |
 
 | Metric                       | Before |  Now |
 | ---------------------------- | -----: | ---: |
-| Largest contentful paint, ms |   1300 | 1060 |
+| Largest contentful paint, ms |   1300 | 1084 |
 | Cumulative layout shift      |  0.207 |    0 |
-| JavaScript, gzip, kB         |   36.6 | 27.4 |
+| JavaScript, gzip, kB         |   36.5 | 27.5 |
 
 "Time to show one portion" is the time from the API response to the end of the next frame. The value is the median of the last 10 portions.
 
 ## License
 
-The code has the [MIT license](LICENSE).
+The code has the [MIT license](LICENSE). The font has the [SIL Open Font License](public/fonts/OFL.txt).

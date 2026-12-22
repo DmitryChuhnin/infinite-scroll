@@ -1,10 +1,78 @@
-:root {
-  --color-bg: #000;
-  --color-text: #fff;
-  --color-error: #dc3545;
-  --color-glow: #3b3b3b;
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('@/assets/fonts/bricolage-grotesque-latin-700.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-  color-scheme: dark;
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('@/assets/fonts/bricolage-grotesque-latin-ext-700.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --color-page: #eeefec;
+  --color-title: #1b201e;
+  --color-text: #535752;
+  --color-hairline: #c9cdc6;
+  --color-error: #b4232c;
+  --color-card: #fff;
+  --color-card-edge: #ffffffe8;
+  --color-card-title: #111816;
+  --color-cover: #dfe2de;
+  --color-photo: #edf0ef;
+  --color-field: #f3f4f4;
+  --color-field-edge: #ebecee;
+  --color-field-text: #26332e;
+  --color-field-hover: #ebeded;
+  --color-focus: #175ad3;
+  --color-focus-on-page: #175ad3;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', menlo, consolas, monospace;
+  --shadow-card: 0 1px 2px #1d243320, 0 8px 18px -10px #2530464d;
+  --shadow-card-raised: 0 1px 2px #1d243326, 0 16px 28px -14px #25304670;
+  --radius-card: 25px;
+  --radius-field: 8px;
+  --page-gutter: 16px;
+  --card-min-width: 260px;
+  --card-min-height: 306px;
+  --card-name-size: 34px;
+  --feed-gap: 19px 16px;
+  --feed-offset: 24px;
+  --duration-hover: 0.2s;
+
+  color-scheme: light;
+
+  @media (width >= 568px) {
+    --page-gutter: 24px;
+    --card-name-size: 29px;
+  }
+
+  @media (pointer: coarse) {
+    --card-min-height: 314px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --color-page: #222529;
+    --color-title: #f8f7f3;
+    --color-text: #c1c5c6;
+    --color-hairline: #45494c;
+    --color-error: #ff8a80;
+    --color-focus-on-page: #7ab0ff;
+
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -20,14 +88,12 @@ html {
 }
 
 body {
+  max-width: 3200px;
   min-height: 100vh;
-  background: var(--color-bg);
+  margin-inline: auto;
+  background: var(--color-page);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  text-rendering: optimizelegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font: 450 14px/1.4 var(--font-text);
 }
 
 .visually-hidden {

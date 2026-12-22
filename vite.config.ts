@@ -8,5 +8,6 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: { port: 4040 },
+  build: { cssTarget: ['chrome120', 'edge120', 'firefox121', 'safari16.4'] },
   test: { include: ['src/**/*.test.ts'] },
 });
